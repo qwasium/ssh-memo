@@ -18,15 +18,15 @@ You have a basic understanding about:
 
 ## Actors
 
-Throughout this document, I will verbosely clarify which is the `ssh server` and `ssh client`.
+Throughout this document, I will verbosely clarify which is the `host=computer running ssh server` and `client=cumputer running ssh client`.
 
 Every web article and tutorial fucks up on which is which.
 All those web article should be purged.
 
 Here I will use the following term.
 
-- `host`: ssh server
-- `client`: ssh client
+- `host`: computer running ssh server (a computer you want to access via network)
+- `client`: cumputer running ssh client (a computer you're logged in and have shell access)
 
 For cases where the role of server and client switch, such as `ssh -R`,
 I will keep refering them in the role in the **INITIAL** SSH connection has been established.
@@ -220,15 +220,19 @@ Better to be changed:
 - `X11Forwarding no`: if not using remote desktop
 - `Port <set unused port>`: better to change from `22`
 
-If not sure which port to use see [Wikipedia](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) and choose something that's not likely used.
+Choose a port that's not used by your SSH server.
 
-When changing port, don't forget to change firewall settings on client.
+If not sure which port to use see [Wikipedia](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers).
+From an attacker's perspectve, Nmap's default scan range is top 1000 common ports and Naabu is top 100, but dedicated scanners such as Masscann and ZMap are fast and can easily scan all 65535 ports.
+Don't think too much about it. Enforcing publickey authentication is much much more important.
+
+When changing port, don't forget to change firewall settings on host.
 
 ```bash
-# on client (ufw)
+# on host (ufw)
 sudo ufw allow 51515
 sudo ufw status numbered # check number of rule added above
-sudo ufw delete <rule number of allow 51515>
+sudo ufw delete <rule number of allow 22>
 sudo ufw reload
 sudo ufw status # check
 ``` 
