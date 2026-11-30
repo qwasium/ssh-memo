@@ -78,16 +78,16 @@ ssh-keygen -p -f <path/to/eprivate key>
 
 ## BkSp, Tab, etc. keys don't work on SSH host shell
 
-I experienced this on: SSH client with foot -> OpenSuse SSH server
+This is likely because stty settings =`$TERM` that is usually set automaticaly didn't work for some reason.
 
-This is because the stty settings that are usually handled automaticaly didn't work for some reason.
+Set `$TERM` manually.
 
-See [stackoverflow](https://unix.stackexchange.com/questions/43103/backspace-tab-not-working-in-terminal-using-ssh).
+For client side `~/.ssh/config`: `SetEnv TERM=xterm256color`
 
-If setting environment variable `$TERM` worked, add the following to `~/.bashrc`/`~/.zshrc`.
+You can also add to configuration to login script on server side:
 
 ```
-# add to ~/.zshrc
+# ~/.bashrc
 if [[ -n $SSH_CONNECTION ]]; then
     export TERM='vt100'
 fi
